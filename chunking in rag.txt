@@ -1,0 +1,99 @@
+### **Why Chunking Matters in RAG**
+1. **Efficiency**: Reduces computational load during retrieval.
+2. **Context Preservation**: Ensures relevant information is grouped logically.
+3. **Scalability**: Allows handling of large documents and datasets.
+4. **Balance**: Optimizes the trade-off between recall (finding relevant chunks) and precision (avoiding irrelevant noise).
+
+---
+
+### **Chunking Methods in RAG**
+
+#### 1. **Fixed-Size Chunking**
+   - **Description**: Splits documents into chunks of a fixed number of tokens (e.g., 512 tokens per chunk).
+   - **Example**: A 2000-token document split into 4 chunks of 500 tokens each.
+   - **Pros**:
+     - Simple to implement.
+     - Ensures uniformity in chunk size.
+   - **Cons**:
+     - May split sentences or semantic units awkwardly.
+     - Overlaps might be missed unless explicitly handled.
+   - **Best For**: General-purpose tasks where document structure is unimportant.
+
+---
+
+#### 2. **Sliding Window Chunking**
+   - **Description**: Creates overlapping chunks using a sliding window (e.g., 512 tokens per chunk with 256-token overlap).
+   - **Example**: A document is split into chunks like [0–512], [256–768], [512–1024], etc.
+   - **Pros**:
+     - Preserves context across adjacent chunks.
+     - Reduces the risk of splitting critical information.
+   - **Cons**:
+     - Increases redundancy and storage/compute costs.
+   - **Best For**: Tasks requiring strong contextual continuity (e.g., legal or scientific documents).
+
+---
+
+#### 3. **Semantic Chunking**
+   - **Description**: Uses language models to split text at semantically meaningful boundaries (e.g., based on embeddings or topic shifts).
+   - **Example**: A model identifies that a paragraph discusses "climate change" and splits it from the next paragraph on "economic policies."
+   - **Pros**:
+     - Aligns with natural language structure.
+     - Improves retrieval accuracy for topic-specific queries.
+   - **Cons**:
+     - Computationally intensive.
+     - Requires training or fine-tuning models to detect boundaries.
+   - **Best For**: Complex texts where semantic coherence is critical (e.g., research papers, technical reports).
+
+---
+
+#### 4. **Paragraph-Based Chunking**
+   - **Description**: Splits text at paragraph breaks (e.g., empty lines or formatting cues).
+   - **Example**: A document with 5 paragraphs is split into 5 chunks.
+   - **Pros**:
+     - Respects human-readable structure.
+     - Minimal computational cost.
+   - **Cons**:
+     - Fails for unstructured texts (e.g., long articles without paragraphs).
+   - **Best For**: Structured documents like articles, essays, or books.
+
+---
+
+#### 5. **Document-Specific Chunking**
+   - **Description**: Tailors chunking rules to the document type (e.g., splitting PDFs by headers, tables, or sections).
+   - **Example**: A technical report is split into "Introduction," "Methodology," "Results," etc.
+   - **Pros**:
+     - Highly context-aware.
+     - Optimized for domain-specific retrieval.
+   - **Cons**:
+     - Requires prior knowledge of document structure.
+     - Harder to generalize across document types.
+   - **Best For**: Specialized domains (e.g., legal contracts, scientific papers).
+
+---
+
+#### 6. **Hybrid Chunking**
+   - **Description**: Combines multiple methods (e.g., semantic + sliding window).
+   - **Example**: Use semantic chunking to split by topic, then apply sliding windows within each semantic chunk.
+   - **Pros**:
+     - Balances efficiency and context.
+     - Adaptable to diverse document types.
+   - **Cons**:
+     - Increases complexity.
+   - **Best For**: Large-scale systems requiring high accuracy.
+
+---
+
+### **Key Considerations When Choosing a Chunking Method**
+1. **Chunk Size**: Smaller chunks improve precision but reduce recall. Larger chunks do the opposite.
+2. **Overlap**: Overlapping chunks (sliding window) help retain context but increase redundancy.
+3. **Domain Requirements**: Structured vs. unstructured data, domain-specific formats.
+4. **Resource Constraints**: Compute budgets for semantic models vs. simpler methods.
+
+---
+
+### **Example Use Case**
+- **Scenario**: A legal document retrieval system.
+- **Chunking Strategy**:
+  1. Split by section headers (document-specific).
+  2. Apply sliding windows within sections to preserve context.
+  3. Use semantic chunking for unstructured clauses.

@@ -1,0 +1,19 @@
+Your conversion log: 
+You  Hi
+AI: Hello! 👋 How can I help you today?
+You  my name is Basudev
+AI: Nice to meet you, Basudev! How can I help you today?
+You  could you please write in odiya?
+AI: Sure! What would you like me to write in Odia? Feel free to give me a topic, a sentence, or any specific content you need.
+You  my name
+AI: It looks like you wrote “my name.” If you’d like me to address you by name, just let me know what you’d like to be called! If you were just starting a conversation, feel free to share your name or let me know how I can help.
+You  my name is basudev. tranlet in odiya
+AI: Sure! “My name is Basudev” in Odia (Oriya) is written as:
+
+**ମୋ ନାମ ହେଉଛି ବାସୁଦେବ**  
+
+(Pronunciation: *Mo nāma heuchhi Basudev*)
+
+If you’d like a phonetic transliteration or a different form, let me know!
+
+ ***************************End Conversion*****************************
